@@ -1,0 +1,26 @@
+version: 2
+
+seeds:
+  - name: staging_config
+    description: "Configuration file for CANDIDATES RAW to STAGING transformations."
+
+    columns:
+      - name: raw_table_name
+        description: "Name of the raw source table."
+        data_type: varchar
+
+      - name: raw_column_name
+        description: "Original column name in RAW table."
+        data_type: varchar
+
+      - name: target_column_name
+        description: "Target column name in STAGING layer."
+        data_type: varchar
+
+      - name: target_data_type
+        description: "Target data type in STAGING layer."
+        data_type: varchar
+
+      - name: target_order_num
+        description: "Column order in STAGING model."
+        data_type: integer

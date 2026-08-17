@@ -1,0 +1,96 @@
+unit_tests:
+  - name: test_interview_duration
+    model: fct_interview
+    given:
+      - input: ref('stg_interviews')
+        rows:
+          - id: "1"
+            candidate_id: "100"
+            status: "IN_PROGRESS"
+            updated_at: "2024-01-01 10:00:00"
+          - id: "1"
+            candidate_id: "100"
+            status: "PENDING_FEEDBACK"
+            updated_at: "2024-01-01 10:30:00"
+
+      - input: ref('dim_candidate')
+        rows:
+          - candidate_id: "100"
+            primary_skill_id: "200"
+            staffing_status: "Available"
+            english_level: "B2"
+            job_function_id: "300"
+            updated_at: "2023-12-01 10:00:00"
+
+      - input: ref('dim_skill')
+        rows:
+          - skill_id: "200"
+            name: "Test Skill"
+            type: "Skill"
+            is_active: true
+            updated_at: "2023-12-01 10:00:00"
+
+      - input: ref('dim_job_function')
+        rows:
+          - job_function_id: "300"
+            base_name: "Test Job"
+            category: "Technical"
+            level: "1"
+            track: "Technical"
+            seniority_level: "A1"
+            seniority_index: 1
+            updated_at: "2023-12-01 10:00:00"
+
+    expect:
+      rows:
+        - interview_id: "1"
+          candidate_id: "100"
+          interview_duration: 30
+
+  - name: test_feedback_delay
+    model: fct_interview
+    given:
+      - input: ref('stg_interviews')
+        rows:
+          - id: "2"
+            candidate_id: "101"
+            status: "PENDING_FEEDBACK"
+            updated_at: "2024-01-01 10:00:00"
+          - id: "2"
+            candidate_id: "101"
+            status: "COMPLETED"
+            updated_at: "2024-01-01 10:45:00"
+
+      - input: ref('dim_candidate')
+        rows:
+          - candidate_id: "101"
+            primary_skill_id: "201"
+            staffing_status: "Available"
+            english_level: "B2"
+            job_function_id: "301"
+            updated_at: "2023-12-01 10:00:00"
+
+      - input: ref('dim_skill')
+        rows:
+          - skill_id: "201"
+            name: "Test Skill"
+            type: "Skill"
+            is_active: true
+            updated_at: "2023-12-01 10:00:00"
+
+      - input: ref('dim_job_function')
+        rows:
+          - job_function_id: "301"
+            base_name: "Test Job"
+            category: "Technical"
+            level: "1"
+            track: "Technical"
+            seniority_level: "A1"
+            seniority_index: 1
+            updated_at: "2023-12-01 10:00:00"
+
+    expect:
+      rows:
+        - interview_id: "2"
+          candidate_id: "101"
+          feedback_delay: 45

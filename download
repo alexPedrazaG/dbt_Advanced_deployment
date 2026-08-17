@@ -1,0 +1,13 @@
+
+target/
+dbt_packages/
+logs/
+.env
+
+# Virtual environment
+.venv/
+
+# IDEs
+.vscode/
+.idea/
+dbt_internal_packages/

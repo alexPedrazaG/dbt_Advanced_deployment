@@ -1,0 +1,1 @@
+{{ latest_staging_model('stg_job_functions', 'job_function_id') }}

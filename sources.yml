@@ -1,0 +1,66 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw data loaded into Snowflake."
+    database: DBT_PROJECT
+    schema: RAW
+
+    tables:
+      - name: CANDIDATES
+        description: "Raw candidates data."
+        config:
+          loaded_at_field: CREATED_AT
+          freshness:
+            warn_after:
+              count: 8
+              period: hour
+            error_after:
+              count: 9
+              period: hour
+        columns:
+          - name: CANDIDATE_ID
+            data_tests:
+              - not_null
+          - name: PRIMARY_SKILL_ID
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('raw', 'SKILLS')
+                    field: ID
+          - name: JOB_FUNCTION_ID
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('raw', 'JOB_FUNCTIONS')
+                    field: JOB_FUNCTION_ID
+
+      - name: EMPLOYEES
+        description: "Raw employees data."
+        config:
+          loaded_at_field: CREATED_AT
+          freshness:
+            warn_after:
+              count: 9
+              period: hour
+            error_after:
+              count: 10
+              period: hour
+
+      - name: INTERVIEWS
+        description: "Raw interviews data."
+        config:
+          loaded_at_field: CREATED_AT
+          freshness:
+            warn_after:
+              count: 1
+              period: hour
+            error_after:
+              count: 2
+              period: hour
+
+      - name: JOB_FUNCTIONS
+        description: "Raw job functions data."
+
+      - name: SKILLS
+        description: "Raw skills data."

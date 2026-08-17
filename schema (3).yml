@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_interviews
+    description: "{{ doc('stg_interviews_doc') }}"
+
+    columns:
+      - name: id
+        description: "Identificador único de la entrevista."
+        data_tests:
+          - not_null
+
+      - name: candidate_id
+        description: "Identificador del candidato asociado a la entrevista."
+        data_tests:
+          - not_null
+
+      - name: status
+        description: "{{ doc('interview_status_doc') }}"
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              arguments:
+                value_set:
+                  - SCHEDULED
+                  - PENDING_FEEDBACK
+                  - IN_PROGRESS
+                  - REQUESTED
+                  - COMPLETED
+                  - DRAFT
+                  - CANCELLED
+
+  - name: stg_skills
+    description: "{{ doc('stg_skills_doc') }}"
+
+    columns:
+      - name: name
+        description: "Nombre de la habilidad."
+        data_tests:
+          - not_null
